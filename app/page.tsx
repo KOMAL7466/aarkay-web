@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowRight, Sun, Battery, Zap, Award, ShieldCheck } from "lucide-react";
+import { ArrowRight, Sun, Battery, Zap, Award, ShieldCheck, Trophy } from "lucide-react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SolarCalculator from "./components/SolarCalculator";
@@ -221,15 +221,43 @@ export default function Home() {
             <SectionHeading 
               badge="Awards & Recognition" 
               title={<>A Legacy of <span className="text-gradient-hero">Excellence</span></>} 
-              subtitle="Honoured with four prestigious awards by renowned organisations and distinguished personalities." 
+              subtitle="Honoured with prestigious awards by renowned organisations and distinguished personalities." 
             />
+
+            {/* 🏆 MAIN HIGHLIGHT BOX: PAN INDIA AWARD 🏆 */}
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }} 
+              whileInView={{ opacity: 1, y: 0 }} 
+              viewport={{ once: true }}
+              className="mb-12 bg-gradient-to-r from-[#0B2E3F] via-[#0E6E8C] to-[#0B2E3F] rounded-[2rem] p-1 shadow-2xl relative overflow-hidden"
+            >
+              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+              <div className="absolute -right-20 -top-20 w-64 h-64 bg-gold rounded-full blur-3xl opacity-20"></div>
+              
+              <div className="bg-navy/80 backdrop-blur-md rounded-[1.8rem] p-6 md:p-10 flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
+                <div className="w-20 h-20 bg-gradient-to-br from-gold to-orange rounded-2xl flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(255,180,0,0.5)] transform rotate-3 hover:rotate-0 transition-transform">
+                  <Trophy className="text-navy" size={40} />
+                </div>
+                <div className="text-center md:text-left">
+                  <h3 className="text-2xl md:text-3xl font-extrabold font-sora text-white mb-3 tracking-wide">
+                    🏆 A MOMENT OF PRIDE – <span className="text-gold">PAN INDIA RECOGNITION!</span>
+                  </h3>
+                  <p className="text-gray-300 leading-relaxed text-sm md:text-base">
+                    Honoured with the prestigious <strong className="text-white bg-white/10 px-2 py-0.5 rounded">“MOST TRUSTED LITHIUM & SOLAR GREEN ENERGY PROVIDER – PAN INDIA AWARD”</strong>, Honoured by <strong className="text-gold">Shri Nitin Gadkari Ji</strong>, Hon’ble Union Minister of Road Transport & Highways, Government of India.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
             
+            {/* Baaki ki Images */}
             <div className="grid md:grid-cols-2 gap-6 mb-10">
               {[
                 { src: "/award1.jpg.webp", alt: "HT Millennial Award", isPortrait: false },
                 { src: "/award2.jpg.webp", alt: "Eminence Award", isPortrait: false },
                 { src: "/award3.jpg.jpeg", alt: "Titans of Punjab Award", isPortrait: true },
-                { src: "/award4.jpg.jpeg", alt: "Pan India No 1 Distributor", isPortrait: false }
+                { src: "/award4.jpg.jpeg", alt: "Pan India No 1 Distributor", isPortrait: false },
+                { src: "/award5.jpg.jpeg", alt: "Most Trusted Lithium & Solar Green Energy Provider", isPortrait: false },
+                { src: "/award6.jpg.jpeg", alt: "Most Trusted Lithium & Solar Green Energy Provider", isPortrait: false }
               ].map((img, index) => (
                 <div key={index} className="group relative rounded-3xl overflow-hidden shadow-xl bg-gray-100 aspect-[4/3] md:aspect-video border border-gray-100">
                   {img.isPortrait && (
@@ -250,12 +278,13 @@ export default function Home() {
               ))}
             </div>
 
+            {/* Chhote Awards ki List */}
             <div className="grid sm:grid-cols-2 gap-4">
               {[
                 "HT Millennial Award 2026 – Presented by Hon’ble Cabinet Minister of Punjab",
                 "Eminence Award 2026 – Presented by Hon’ble Food Minister of Punjab",
                 "Titans of Punjab Award – Presented by Bollywood Celebrity Mr Rahul Dev",
-                "Four-Time Pan India No. 1 Distributor Award – By Respective Su-Kam Director's"
+                "Four-Time Pan India No. 1 Distributor Award – By Respective Su-Kam Director's",
               ].map((award, i) => (
                 <div key={i} className="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-gray-100 hover:border-gold/50 hover:shadow-md transition-all">
                   <Award className="text-gold shrink-0 mt-1" size={20} />
@@ -263,6 +292,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
+
           </div>
         </section>
 
